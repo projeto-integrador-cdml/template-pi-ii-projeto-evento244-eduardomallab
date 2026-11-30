@@ -910,4 +910,100 @@ if st.button("▶ Simular", use_container_width=False):
                    "Ingressos acima de R$ 35 são extrapolação: o Evento 244 só teve lotes de R$ 15 a R$ 35.")
 
 st.markdown("---")
+
+# ════════════════════════════════════════════════════════════════════════════
+# SEÇÃO 9 — REQUISITOS LEGAIS DO EVENTO
+# ════════════════════════════════════════════════════════════════════════════
+st.header("⚖️ Requisitos Legais do Evento")
+st.caption("Com base na legislação brasileira, veja o mínimo que você precisa contratar para realizar o evento com segurança e dentro da lei.")
+st.caption(f"Calculado para **{capacidade} pessoas** (capacidade informada nos parâmetros do evento acima).")
+
+import math
+
+publico_legal = capacidade
+seguranca      = max(math.ceil(publico_legal / 75), 2)
+brigadistas    = max(math.ceil(publico_legal / 100), 2)
+banheiros_masc = max(math.ceil(publico_legal / 2 / 75), 2)
+banheiros_fem  = max(math.ceil(publico_legal / 2 / 50), 2)
+banheiros_pcd  = max(1, math.ceil((banheiros_masc + banheiros_fem) * 0.05))
+socorristas    = max(math.ceil(publico_legal / 500), 1)
+
+col_l1, col_l2, col_l3, col_l4, col_l5 = st.columns(5)
+col_l1.metric("🔒 Segurança privada",     f"{seguranca} agentes",       "1 a cada 75 pessoas")
+col_l2.metric("🚒 Brigadistas",           f"{brigadistas} brigadistas",  "1 a cada 100 pessoas")
+col_l3.metric("🚽 Banheiros masc.",       f"{banheiros_masc} unidades",  "1 a cada 75 pessoas")
+col_l4.metric("🚺 Banheiros fem.",        f"{banheiros_fem} unidades",   "1 a cada 50 pessoas")
+col_l5.metric("🏥 Apoio médico",          f"{socorristas} socorrista(s)","1 a cada 500 pessoas")
+
+st.markdown("")
+
+dados_legais = [
+    {
+        "Item": "🔒 Segurança privada",
+        "Quantidade mínima": f"{seguranca} agentes",
+        "Regra": "1 agente a cada 75 pessoas",
+        "Base legal": "Lei 7.102/1983 + Portaria MTE",
+        "Observação": "Obrigatório em eventos com venda de ingresso",
+    },
+    {
+        "Item": "🚒 Brigadistas de incêndio",
+        "Quantidade mínima": f"{brigadistas} brigadistas",
+        "Regra": "1 a cada 100 pessoas (mín. 2)",
+        "Base legal": "IT-17 Corpo de Bombeiros",
+        "Observação": "Treinamento específico exigido (NR-23)",
+    },
+    {
+        "Item": "🚽 Banheiros masculinos",
+        "Quantidade mínima": f"{banheiros_masc} unidades",
+        "Regra": "1 a cada 75 pessoas do sexo masc.",
+        "Base legal": "NR-24 / ABNT NBR 9050",
+        "Observação": "Pode ser banheiro químico alugado",
+    },
+    {
+        "Item": "🚺 Banheiros femininos",
+        "Quantidade mínima": f"{banheiros_fem} unidades",
+        "Regra": "1 a cada 50 pessoas do sexo fem.",
+        "Base legal": "NR-24 / ABNT NBR 9050",
+        "Observação": "Norma exige mais cabines para o público feminino",
+    },
+    {
+        "Item": "♿ Banheiro acessível (PCD)",
+        "Quantidade mínima": f"{banheiros_pcd} unidade(s)",
+        "Regra": "Mínimo 5% do total de banheiros",
+        "Base legal": "Lei 10.098/2000 + ABNT NBR 9050",
+        "Observação": "Obrigatório em qualquer evento público",
+    },
+    {
+        "Item": "🏥 Apoio médico / Primeiros socorros",
+        "Quantidade mínima": f"{socorristas} socorrista(s)",
+        "Regra": "1 equipe a cada 500 pessoas",
+        "Base legal": "Resolução CFM 1.671/2003",
+        "Observação": "Eventos > 1.000 pessoas exigem ambulância",
+    },
+    {
+        "Item": "📋 Alvará de evento",
+        "Quantidade mínima": "1 (obrigatório)",
+        "Regra": "Independente do tamanho do evento",
+        "Base legal": "Lei Distrital / Código de Posturas DF",
+        "Observação": "Solicitar com antecedência na Administração Regional",
+    },
+    {
+        "Item": "🎵 Licença sonora (ECAD)",
+        "Quantidade mínima": "1 (obrigatório)",
+        "Regra": "Qualquer uso público de música",
+        "Base legal": "Lei 9.610/1998 (Lei de Direitos Autorais)",
+        "Observação": "Taxa calculada sobre a receita do evento",
+    },
+]
+
+df_legal = pd.DataFrame(dados_legais)
+st.dataframe(df_legal, use_container_width=True, hide_index=True)
+
+st.caption(
+    "⚠️ Esta tabela é uma referência com base nas principais legislações federais e normas técnicas brasileiras. "
+    "Consulte sempre a Administração Regional do DF e o Corpo de Bombeiros local para confirmar os requisitos específicos do seu evento. "
+    "**Fontes:** Lei 7.102/1983 · IT-17 CBMDF · NR-24 · ABNT NBR 9050 · Lei 10.098/2000 · Resolução CFM 1.671/2003 · Lei 9.610/1998."
+)
+
+st.markdown("---")
 st.caption("Dashboard gerado com Streamlit + Plotly | Dados: PostgreSQL DW")
